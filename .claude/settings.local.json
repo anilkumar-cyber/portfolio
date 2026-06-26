@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm init -y; if \\($?\\) { $pkg = Get-Content package.json -Raw | ConvertFrom-Json; $pkg.name = 'anil-kumar-portfolio'; $pkg | ConvertTo-Json -Depth 10 | Set-Content package.json -Encoding utf8 })",
+      "PowerShell(npm install next@latest react@latest react-dom@latest typescript @types/react @types/node @types/react-dom --save)",
+      "PowerShell(npm install tailwindcss @tailwindcss/postcss postcss autoprefixer framer-motion @react-three/fiber @react-three/drei three @types/three lucide-react clsx tailwind-merge --save)",
+      "PowerShell(npx next build 2>&1)",
+      "PowerShell(node -e \"const l = require\\('lucide-react'\\); const names = ['Twitter','Github','Linkedin','Instagram','Mail']; names.forEach\\(n => console.log\\(n, !!l[n]\\)\\)\")",
+      "PowerShell(node -e \"const l = require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).filter\\(k => k.match\\(/git|linked|twit|insta|x$/i\\)\\).join\\('\\\\n'\\)\\)\")",
+      "PowerShell(npx next dev --port 3000)",
+      "PowerShell(npx next dev --port 3001)",
+      "PowerShell(try { $response = Invoke-WebRequest -Uri \"http://localhost:3001\" -UseBasicParsing -TimeoutSec 10; Write-Output \"Status: $\\($response.StatusCode\\)\"; Write-Output \"Content Length: $\\($response.Content.Length\\)\" } catch { Write-Output \"Error: $_\" })",
+      "PowerShell(try { $response = Invoke-WebRequest -Uri \"http://127.0.0.1:3001\" -UseBasicParsing -TimeoutSec 15; Write-Output \"Status: $\\($response.StatusCode\\)\"; Write-Output \"Content Length: $\\($response.Content.Length\\)\" } catch { Write-Output \"Error: $_\" })",
+      "PowerShell(git init)",
+      "PowerShell(git add -A)",
+      "PowerShell($gitPaths = @\\(\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\", \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\cmd\\\\git.exe\", \"$env:LOCALAPPDATA\\\\Programs\\\\Git\\\\cmd\\\\git.exe\"\\); foreach \\($p in $gitPaths\\) { if \\(Test-Path $p\\) { Write-Output \"Found: $p\"; break } }; Get-ChildItem \"C:\\\\Program Files\\\\Git\" -ErrorAction SilentlyContinue | Select-Object Name)",
+      "PowerShell($gitUrl = \"https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.2/Git-2.47.1.2-64-bit.exe\"; $outPath = \"$env:TEMP\\\\GitInstaller.exe\"; Write-Output \"Downloading Git for Windows...\"; Invoke-WebRequest -Uri $gitUrl -OutFile $outPath -UseBasicParsing; Write-Output \"Downloaded: $\\(Test-Path $outPath\\)\")",
+      "PowerShell(Write-Output \"Installing Git silently...\"; Start-Process -FilePath \"$env:TEMP\\\\GitInstaller.exe\" -ArgumentList \"/VERYSILENT\",\"/NORESTART\",\"/NOCANCEL\",\"/SP-\",\"/CLOSEAPPLICATIONS\",\"/RESTARTAPPLICATIONS\",\"/COMPONENTS=icons,ext\\\\reg\\\\shellhere,assoc,assoc_sh\" -Wait -NoNewWindow; Write-Output \"Installation complete\")",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\", \"User\"\\); & \"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\" --version)",
+      "PowerShell(winget install --id Git.Git --accept-source-agreements --accept-package-agreements)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\", \"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\", \"User\"\\); git --version)",
+      "PowerShell($candidates = @\\(\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\", \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\cmd\\\\git.exe\", \"C:\\\\Git\\\\cmd\\\\git.exe\", \"$env:LOCALAPPDATA\\\\Programs\\\\Git\\\\cmd\\\\git.exe\", \"$env:ProgramW6432\\\\Git\\\\cmd\\\\git.exe\"\\); foreach \\($p in $candidates\\) { if \\(Test-Path $p\\) { Write-Output \"FOUND: $p\"; break } else { Write-Output \"Not at: $p\" } })",
+      "PowerShell($url = \"https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.2/MinGit-2.47.1.2-64-bit.zip\"; $zip = \"$env:TEMP\\\\MinGit.zip\"; $dest = \"$env:LOCALAPPDATA\\\\MinGit\"; Write-Output \"Downloading portable Git...\"; Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing; Write-Output \"Extracting...\"; if \\(Test-Path $dest\\) { Remove-Item $dest -Recurse -Force }; Expand-Archive -Path $zip -DestinationPath $dest -Force; Write-Output \"Done. Testing...\"; & \"$dest\\\\cmd\\\\git.exe\" --version)",
+      "PowerShell($url = \"https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.2/MinGit-2.47.1.2-64-bit.zip\"; $zip = \"$env:TEMP\\\\MinGit.zip\"; Write-Output \"Downloading MinGit...\"; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $wc = New-Object System.Net.WebClient; $wc.DownloadFile\\($url, $zip\\); Write-Output \"Size: $\\(\\(Get-Item $zip\\).Length / 1MB\\) MB\")",
+      "PowerShell($zip = \"$env:TEMP\\\\MinGit.zip\"; $dest = \"$env:LOCALAPPDATA\\\\MinGit\"; Write-Output \"Extracting...\"; if \\(Test-Path $dest\\) { Remove-Item $dest -Recurse -Force -Confirm:$false }; Expand-Archive -Path $zip -DestinationPath $dest -Force; Write-Output \"Testing...\"; & \"$dest\\\\cmd\\\\git.exe\" --version)",
+      "PowerShell($git = \"$env:LOCALAPPDATA\\\\MinGit\\\\cmd\\\\git.exe\"; & $git init; & $git config user.email \"anil.yottaflex@gmail.com\"; & $git config user.name \"Anil Kumar\"; & $git add -A; & $git status --short | Select-Object -First 40)"
+    ]
+  }
+}
